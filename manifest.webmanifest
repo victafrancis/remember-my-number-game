@@ -1,6 +1,6 @@
 {
-  "name": "Remember My Number",
-  "short_name": "Remember",
+  "name": "Brain Byte",
+  "short_name": "Brain Byte",
   "description": "How many digits can you hold in your head?",
   "start_url": "./",
   "display": "standalone",
