@@ -1,4 +1,4 @@
-// Remember My Number: memorise the number, type it back, and it grows by one digit.
+// Brain Byte: memorise the number, type it back, and it grows by one digit.
 // Same rules as the 2018 original: 3 lives, a wrong digit costs a life and shows the number again,
 // Peek shows it again but restarts your input, Classic has 5 minutes and Untimed has no clock.
 (() => {

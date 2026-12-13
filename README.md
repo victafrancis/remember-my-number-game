@@ -1,8 +1,8 @@
-# Remember My Number
+# Brain Byte
 
-How many digits can you hold in your head? Memorise the number, type it back, and it grows by one digit.
+How many digits can your brain store? Memorise the number, type it back, and it grows by one digit. (Formerly "Remember My Number", first built in 2018.)
 
-**Play:** https://victafrancis.github.io/remember-my-number-game/
+**Play:** https://victafrancis.github.io/brain-byte/
 
 - **Classic:** 5 minutes, 3 lives. **Untimed:** no clock, 3 lives.
 - A wrong digit costs a life and shows the number again. **Peek** shows it again too, but you start the number over.
