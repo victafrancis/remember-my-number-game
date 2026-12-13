@@ -1,53 +1,154 @@
 <!doctype html>
 <html lang="en">
 <head>
-    <!-- Required meta tags -->
-    <meta charset="utf-8">
-    <meta name="author" content="Francis Victa">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-
-    <!-- Bootstrap CSS -->
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO" crossorigin="anonymous">
-    <link rel="stylesheet" href="assets/css/style.css">
-    <title>Remember My Number</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="author" content="Francis Victa">
+  <meta name="description" content="How many digits can you remember? A quick memory game: memorise the number, then type it back.">
+  <meta name="theme-color" content="#1a1145">
+  <title>Remember My Number</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="assets/icon-180.png">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=VT323&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/app.css">
 </head>
-
 <body>
-<div class="jumbotron text-center align-middle" id="titleBanner">
-    <img src="assets/images/banner.jpg" class="img-fluid" alt="game title banner">
-</div>
+  <div class="sky" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="app">
 
-<div class="container">
+    <!-- HOME -->
+    <section class="screen home" id="home" aria-labelledby="title">
+      <div class="brand">
+        <img class="mascot" src="assets/art/brain.webp" alt="" width="132" height="132">
+        <div class="logo" aria-hidden="true"><span>7</span><span>3</span><span>9</span></div>
+        <h1 id="title">Remember<br>My Number</h1>
+        <p class="tag">How many digits can you hold in your head?</p>
+      </div>
 
-    <h5>How to Play:</h5>
-    <p>Using the keypad, enter the randomly generated numbers shown in the panel. The numbers should be entered
-        in the correct sequence to move to the next level.</p>
-    <p>If you forget the sequence, <b>tap the black panel</b> to show the numbers again. However, you'll have to
-        re-enter the numbers from the start of the sequence.</p>
-    <hr>
-    <h5>Select game mode:</h5>
-    <a href="classic.html"><button type="button" class="btn btn-secondary" data-dismiss="modal">Classic</button></a>
-    See how far you can go in 5 minutes with 3 lives.
-    <br>
-    <a href="untimed.html"><button type="button" class="btn btn-secondary" data-dismiss="modal">Untimed</button></a>
-    See how far you can go with only 3 lives. No timer!
-    <hr>
-    <p id="funFact">Fun fact: An average person can reliably remember up to 7 digits. However, some known mortals were
-        able to push it to 10. Few legends however were known to make it past 20..</p>
-</div>
+      <div class="modes">
+        <button class="mode" data-mode="classic">
+          <span class="mode-icon" aria-hidden="true"><img src="assets/art/stopwatch.webp" alt=""></span>
+          <span class="mode-text">
+            <b>Classic</b>
+            <small>5 minutes · 3 lives</small>
+          </span>
+          <span class="mode-best"><small>Best</small><b data-best="classic">0</b></span>
+        </button>
+        <button class="mode" data-mode="untimed">
+          <span class="mode-icon" aria-hidden="true"><img src="assets/art/infinity.webp" alt=""></span>
+          <span class="mode-text">
+            <b>Untimed</b>
+            <small>No clock · 3 lives</small>
+          </span>
+          <span class="mode-best"><small>Best</small><b data-best="untimed">0</b></span>
+        </button>
+      </div>
 
-<br><hr>
-<section class="footer" id="footer">
-        <span>Created by Francis Victa &copy;2018</span>
-</section>
-<br>
+      <div class="card how">
+        <h2>How to play</h2>
+        <ol>
+          <li><b>Memorise</b> the number. Take your time: it stays up until you start typing.</li>
+          <li><b>Type it back</b> on the keypad, digit by digit.</li>
+          <li>Get it right and the number grows by one digit. A wrong digit costs a life.</li>
+          <li>Forgot it? Tap <b>Peek</b> to see it again, but you start the number over.</li>
+        </ol>
+      </div>
 
+      <div class="hof" id="hof">
+        <div class="hof-head">
+          <h2><img src="assets/art/trophy.webp" alt="" class="hof-cup">Hall of Fame</h2>
+          <div class="hof-tabs" role="tablist">
+            <button role="tab" data-hof="classic" aria-selected="true">Classic</button>
+            <button role="tab" data-hof="untimed" aria-selected="false">Untimed</button>
+          </div>
+        </div>
+        <ol class="hof-list" id="hofList"></ol>
+        <p class="hof-note">Scores live on this device, like an arcade cabinet.</p>
+      </div>
 
-<!-- Optional JavaScript -->
-<!-- jQuery first, then Popper.js, then Bootstrap JS -->
-<script src="https://code.jquery.com/jquery-3.3.1.slim.min.js" integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js" integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49" crossorigin="anonymous"></script>
-<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js" integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy" crossorigin="anonymous"></script>
+      <div class="card fact">
+        <img src="assets/art/brain.webp" alt="" class="fact-img">
+        <p>Most people can hold about 7 digits. Some push it to 10. A few legends make it past 20.
+          <br><b>The maker's records: 14 in Classic, 19 Untimed.</b></p>
+      </div>
 
+      <footer class="foot">Made by <a href="https://www.francisvicta.com" target="_blank" rel="noopener">Francis Victa ↗</a> · since 2018</footer>
+    </section>
+
+    <!-- GAME -->
+    <section class="screen game" id="game" hidden aria-label="Game">
+      <header class="topbar">
+        <button class="icon-btn" id="back" aria-label="Back to menu">‹</button>
+        <span class="mode-name" id="modeName">Classic</span>
+        <button class="icon-btn" id="sound" aria-label="Sound on" aria-pressed="true">🔊</button>
+      </header>
+
+      <div class="hud">
+        <div class="stat">
+          <small>Digits</small>
+          <b id="score">0</b>
+        </div>
+        <div class="stat lives" aria-label="Lives">
+          <small>Lives</small>
+          <span id="lives"></span>
+        </div>
+        <div class="stat">
+          <small id="clockLabel">Time</small>
+          <b id="clock">5:00</b>
+        </div>
+      </div>
+      <div class="timebar" id="timebar"><i></i></div>
+
+      <div class="panel" id="panel">
+        <p class="hint" id="hint">Memorise this number</p>
+        <div class="digits" id="digits" aria-live="polite"></div>
+        <p class="len" id="len">2 digits</p>
+      </div>
+
+      <div class="keypad" id="keypad">
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <span></span><button data-k="0">0</button>
+        <button class="peek" id="peek" aria-label="Peek at the number again (restarts your input)">
+          <span aria-hidden="true">👁</span><small>Peek</small>
+        </button>
+      </div>
+    </section>
+
+    <!-- toast + sheet -->
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <div class="sheet-wrap" id="over" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="overTitle">
+        <div class="entry" id="entry" hidden>
+          <p class="entry-k">★ High score ★</p>
+          <h3 id="entryRank">You're #1 in Classic</h3>
+          <p class="entry-sub">Enter your initials</p>
+          <div class="slots" id="slots"></div>
+          <div class="entry-btns">
+            <button class="btn primary" id="saveName">Save</button>
+            <button class="btn ghost" id="skipName">Skip</button>
+          </div>
+        </div>
+        <div class="burst" id="overIcon" aria-hidden="true">🧠</div>
+        <h2 id="overTitle">Game over</h2>
+        <p class="over-sub" id="overSub"></p>
+        <div class="big-score"><b id="overScore">0</b><small>digits remembered</small></div>
+        <div class="over-row">
+          <div><small>Your best</small><b id="overBest">0</b></div>
+          <div><small>Maker's record</small><b id="overRecord">14</b></div>
+        </div>
+        <ol class="hof-list mini" id="hofMini" hidden></ol>
+        <button class="btn primary" id="again">Play again</button>
+        <button class="btn ghost" id="toMenu">Menu</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/app.js"></script>
 </body>
 </html>
