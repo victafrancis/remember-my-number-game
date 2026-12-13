@@ -1,0 +1,14 @@
+{
+  "name": "Remember My Number",
+  "short_name": "Remember",
+  "description": "How many digits can you hold in your head?",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1a1145",
+  "theme_color": "#1a1145",
+  "icons": [
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icon-180.png", "sizes": "180x180", "type": "image/png" },
+    { "src": "assets/icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
