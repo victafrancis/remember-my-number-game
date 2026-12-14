@@ -138,9 +138,10 @@ h1 {
   background: var(--violet); color: #fff; border: 3px solid var(--ink);
 }
 .how b { color: var(--violet-d); }
-.fact { display: flex; gap: 10px; align-items: center; font-size: 22px; line-height: 1.3; }
-.fact-img { width: 56px; height: 56px; flex: none; }
-.fact p { margin: 0; }
+.fact { display: flex; gap: 10px; align-items: center; font-size: 22px; line-height: 1.3; width: 100%; text-align: left; font-family: inherit; cursor: pointer; margin-top: 18px; }
+.fact-img { width: 56px; height: 56px; flex: none; animation: hop 2.4s steps(2) infinite; }
+.fact-body { display: flex; flex-direction: column; gap: 4px; }
+.fact-k { font-size: 17px; text-transform: uppercase; color: var(--violet-d); }
 .fact b { font-weight: 700; color: var(--orange-d); }
 .foot { margin-top: auto; text-align: center; color: var(--muted); font-size: 20px; padding-top: 12px; }
 
@@ -299,7 +300,7 @@ h1 {
 .hof-list li { display: grid; grid-template-columns: 32px 1fr auto 38px; align-items: center; gap: 6px; padding: 7px 6px; }
 .hof-list li:nth-child(odd) { background: rgba(255, 255, 255, .05); }
 .hof-list .rk { font-size: 11px; color: var(--muted); }
-.hof-list li:nth-child(-n+3) .rk { font-size: 15px; font-family: system-ui, sans-serif; }
+.hof-list .rk.medal { font-size: 15px; font-family: system-ui, sans-serif; }
 .hof-list .nm { letter-spacing: .2em; color: #fff; }
 .hof-list .sc { text-align: right; color: var(--teal); }
 .hof-list .tag { font-family: 'VT323', monospace; font-size: 17px; text-transform: uppercase; color: var(--yellow); margin: 0; }
@@ -333,3 +334,26 @@ h1 {
 
 .hof-list[hidden], .entry[hidden] { display: none; }
 .foot a { color: var(--yellow); text-decoration: none; border-bottom: 2px solid currentColor; }
+
+/* ---------- average human row, difficulty tiers, gold milestones ---------- */
+.hof-list li.avg { background: repeating-linear-gradient(90deg, rgba(255, 210, 63, .12) 0 8px, transparent 8px 16px) !important; }
+.hof-list li.avg .rk, .hof-list li.avg .nm { color: var(--yellow); }
+.hof-list li.avg .sc { color: var(--yellow); }
+
+.len .tier { font-style: normal; text-transform: uppercase; color: var(--teal); }
+.panel[data-tier="hard"] { border-color: var(--yellow-d); }
+.panel[data-tier="hard"] .len .tier { color: var(--yellow); }
+.panel[data-tier="expert"] { border-color: var(--yellow); box-shadow: inset 0 0 0 var(--px) var(--yellow-d), 0 0 0 0 transparent; }
+.panel[data-tier="expert"] .len .tier { color: var(--orange); }
+
+.panel.gold { animation: goldflash 1.3s steps(8); }
+@keyframes goldflash {
+  0%, 25%, 50%, 75% { --face: var(--yellow); background: var(--yellow); border-color: #fff; transform: scale(1.04); }
+  12%, 37%, 62% { --face: var(--yellow-d); background: var(--yellow-d); transform: scale(1); }
+  100% { transform: none; }
+}
+.panel.goldsoft { animation: goldsoft .7s steps(3); }
+@keyframes goldsoft { 33% { --face: #6b4a00; background: #6b4a00; } }
+.toast.gold { --face: var(--yellow); color: var(--ink); font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .panel.gold { animation-duration: .01s; } }
+.toast.gold { white-space: normal; width: max-content; max-width: 92vw; text-align: center; line-height: 1.6; }

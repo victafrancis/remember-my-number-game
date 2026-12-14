@@ -27,6 +27,7 @@
 
   // ---------- Hall of Fame: top 10 per mode, kept on this device ----------
   const HOF_SIZE = 10
+  const AVG = 7 // the average human: a reference row on the board, not a real player
   const hof = (() => {
     try { const h = JSON.parse(localStorage.getItem('rmn-hof')); if (h && h.classic && h.untimed) return h } catch (e) { /* fresh */ }
     const today = new Date().toISOString().slice(0, 10)
@@ -46,13 +47,18 @@
   }
   const medal = (r) => (r === 1 ? '🥇' : r === 2 ? '🥈' : r === 3 ? '🥉' : String(r).padStart(2, '0'))
   const row = (e, r, mine) =>
-    `<li class="${mine ? 'mine' : ''}${e.maker ? ' maker' : ''}"><span class="rk">${medal(r)}</span><span class="nm">${e.name}</span>` +
+    `<li class="${mine ? 'mine' : ''}${e.maker ? ' maker' : ''}"><span class="rk${r <= 3 ? ' medal' : ''}">${medal(r)}</span><span class="nm">${e.name}</span>` +
     `<span class="tag">${e.maker ? 'maker' : mine ? 'you' : ''}</span><span class="sc">${e.score}</span></li>`
+  const avgRow = () =>
+    `<li class="avg"><span class="rk">~</span><span class="nm">AVG</span><span class="tag">avg human</span><span class="sc">${AVG}</span></li>`
 
   function renderHof() {
     const list = hof[hofTab]
     const rows = list.map((e, i) => row(e, i + 1, false))
-    for (let i = list.length; i < HOF_SIZE; i++) rows.push(`<li class="empty"><span class="rk">${medal(i + 1)}</span><span class="nm">---</span><span class="tag"></span><span class="sc">--</span></li>`)
+    for (let i = list.length; i < HOF_SIZE; i++) rows.push(`<li class="empty"><span class="rk${i < 3 ? ' medal' : ''}">${medal(i + 1)}</span><span class="nm">---</span><span class="tag"></span><span class="sc">--</span></li>`)
+    // the average human sits below everyone who scored 7 or more
+    const at = list.filter((e) => e.score >= AVG).length
+    rows.splice(at, 0, avgRow())
     $('hofList').innerHTML = rows.join('')
     document.querySelectorAll('[data-hof]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.hof === hofTab)))
   }
@@ -103,9 +109,38 @@
     key: () => tone(660, 0.05, 'triangle', 0.05),
     level: () => { tone(523, 0.1, 'triangle', 0.07); tone(659, 0.1, 'triangle', 0.07, 0.09); tone(784, 0.16, 'triangle', 0.07, 0.18) },
     wrong: () => { tone(220, 0.18, 'sawtooth', 0.05); tone(165, 0.22, 'sawtooth', 0.05, 0.1) },
+    gold: () => { [523, 659, 784, 1047, 1319].forEach((f, i) => tone(f, 0.14, 'square', 0.045, i * 0.08)); tone(1568, 0.4, 'triangle', 0.06, 0.42) },
     over: () => { tone(392, 0.15, 'triangle', 0.06); tone(330, 0.15, 'triangle', 0.06, 0.15); tone(262, 0.3, 'triangle', 0.06, 0.3) }
   }
   const buzz = (ms) => { if (navigator.vibrate) navigator.vibrate(ms) }
+
+  // ---------- brain facts (home screen) ----------
+  const FACTS = [
+    'Most people can hold about 7 digits in their head. Can you beat the average human?',
+    'Newer research says working memory holds closer to 4 chunks. The trick is grouping: 194 7… reads as two chunks, not four digits.',
+    'A phone number is 10 digits, and almost everyone splits it into 3 chunks to remember it. 10 here counts as hard.',
+    'In a 1980 study, a student called S.F. practised about an hour a day for 20 months and went from 7 digits to 79.',
+    'Memory athletes recall hundreds of digits in 5 minutes by turning numbers into pictures and placing them along a route they know.',
+    'Rajveer Meena recited 70,000 digits of pi from memory in 2015. It took him almost 10 hours, blindfolded.',
+    'Sleep helps: the brain replays and strengthens new memories overnight. Play again tomorrow and see.'
+  ]
+  let factI = Number(localStorage.getItem('rmn-fact') || 0) % FACTS.length
+  function renderFact() {
+    $('factText').textContent = FACTS[factI]
+    $('factNo').textContent = `${factI + 1}/${FACTS.length}`
+  }
+
+  // ---------- difficulty tiers and milestones ----------
+  const tier = (n) =>
+    n >= 20 ? 'legend' : n >= 15 ? 'expert' : n >= 12 ? 'very hard' : n >= 10 ? 'hard' : n >= 8 ? 'above average' : 'warm-up'
+  const MILESTONES = {
+    7: 'You matched the average human!',
+    8: 'Above average. Most people stop at 7.',
+    10: 'A whole phone number! Hard mode starts now.',
+    12: '12 digits. Very hard from here.',
+    15: '15 digits. Memory athlete territory.',
+    20: '20 digits. Legend!'
+  }
 
   // ---------- helpers ----------
   const score = () => (len > START_LEN ? len - 1 : 0)
@@ -116,7 +151,7 @@
     toastEl.textContent = text
     toastEl.className = `toast on ${kind}`
     clearTimeout(toast.t)
-    toast.t = setTimeout(() => { toastEl.className = 'toast' }, 1500)
+    toast.t = setTimeout(() => { toastEl.className = 'toast' }, kind === 'gold' ? 2400 : 1500)
   }
 
   function renderBest() {
@@ -151,10 +186,12 @@
       digitsEl.appendChild(d)
     }
     hint.textContent = showing ? 'Memorise this number' : 'Now type it back'
+    const t = tier(len)
     lenEl.innerHTML = showing
-      ? `${len} digits · start typing when ready`
+      ? `${len} digits · <em class="tier">${t}</em><br>start typing when ready`
       : `<b>${pos} of ${len}</b><span>👁 Forgot it? Tap here to see it again (you'll start over)</span>`
     scoreEl.textContent = score()
+    panel.dataset.tier = len >= 15 ? 'expert' : len >= 10 ? 'hard' : ''
   }
 
   function flash(el, cls, ms = 450) {
@@ -221,14 +258,24 @@
   }
 
   function levelUp() {
+    const done = len
     len++
     number = newNumber(len)
     pos = 0
     showing = true
-    sfx.level()
-    buzz(20)
-    flash(panel, 'good', 700)
-    toast(`Nice! Now ${len} digits`, 'good')
+    const record = done === RECORD[mode] ? "You matched the maker's record!" : done === RECORD[mode] + 1 ? 'You beat the maker!' : ''
+    const big = record || MILESTONES[done]
+    if (big) {
+      sfx.gold()
+      buzz([30, 40, 30, 40, 80])
+      flash(panel, 'gold', 1300)
+      toast(`★ ${big}`, 'gold')
+    } else {
+      sfx.level()
+      buzz(20)
+      flash(panel, done >= 10 ? 'goldsoft' : 'good', 700)
+      toast(`Nice! Now ${len} digits`, 'good')
+    }
     renderDigits(true)
   }
 
@@ -273,7 +320,8 @@
       $('overSub').textContent =
         s === 0 ? "You haven't got past the first 2 digits yet. Again?"
         : s >= RECORD[mode] ? 'You beat the maker. Legend status.'
-        : s >= 10 ? 'Past 10 digits. That is serious memory.'
+        : s >= 15 ? 'Expert level. Memory athletes start around here.'
+        : s >= 10 ? 'Past 10 digits, longer than a phone number. Serious memory.'
         : s >= 7 ? 'Above the human average of 7. Nice.'
         : 'Most people top out around 7. Keep going.'
       $('overScore').textContent = s
@@ -390,6 +438,14 @@
       toHome()
     }
   })
+
+  $('fact').addEventListener('click', () => {
+    factI = (factI + 1) % FACTS.length
+    renderFact()
+  })
+  // a different fact on each visit
+  renderFact()
+  localStorage.setItem('rmn-fact', String((factI + 1) % FACTS.length))
 
   renderSound()
   renderBest()
